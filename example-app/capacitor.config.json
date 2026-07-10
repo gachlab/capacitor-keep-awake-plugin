@@ -1,0 +1,9 @@
+{
+  "appId": "com.gachlab.capacitor.keepawake.example",
+  "appName": "Keep Awake Example",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}
