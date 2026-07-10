@@ -54,7 +54,7 @@
     "prettier": "prettier \"**/*.{css,html,ts,js,java}\" --plugin=prettier-plugin-java",
     "swiftlint": "node-swiftlint",
     "docgen": "docgen --api KeepAwakePlugin --output-readme README.md --output-json dist/docs.json",
-    "build": "npm run clean && tsc && node build.mjs",
+    "build": "npm run clean && tsc --emitDeclarationOnly && node build.mjs",
     "clean": "rimraf ./dist",
     "watch": "tsc --watch",
     "test": "node --import tsx/esm --test src/__tests__/web.test.ts",
