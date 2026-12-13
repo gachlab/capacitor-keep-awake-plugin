@@ -32,12 +32,16 @@ final class KeepAwakeE2ETests: XCTestCase {
         btn.tap()
 
         // The keep-awake-state span starts at "unknown" and flips to "true"/"false"
-        // once the native isKeepAwake() call resolves through the bridge.
-        let resolved = NSPredicate(format: "label == 'true' OR label == 'false'")
+        // once the native isKeepAwake() call resolves through the bridge. Newer
+        // WebKit exposes the inline "isKeepAwake: <span>" line as one static
+        // text, so match on the whole line rather than the bare span value.
+        let resolved = NSPredicate(
+            format: "label CONTAINS 'isKeepAwake: true' OR label CONTAINS 'isKeepAwake: false'"
+        )
         let stateEl = webView.staticTexts.matching(resolved).firstMatch
         XCTAssert(
             stateEl.waitForExistence(timeout: 10),
-            "isKeepAwake() round-trip did not resolve to a concrete state"
+            "isKeepAwake() round-trip did not resolve to a concrete state. UI: \(webView.debugDescription)"
         )
     }
 }
